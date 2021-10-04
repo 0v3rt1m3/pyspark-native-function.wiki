@@ -1,5 +1,5 @@
 Scala define udf
-'''
+```
 object UDFs {
 
   import org.apache.spark.sql.expressions.UserDefinedFunction
@@ -11,9 +11,9 @@ object UDFs {
   def times1000(field: Double): Double = field * 1000
   def udfTimes1000 = udf(times1000 _)
 }
-'''
+```
 Pyspark create scala wrapper
-'''
+```
 from pyspark.sql.column import Column
 from pyspark.sql.column import _to_java_column
 from pyspark.sql.column import _to_seq
@@ -26,4 +26,4 @@ def udfGeohashScalaWrapper(lat, lon):
 def udfTimes1000ScalaWrapper(field):
     _times1000 = sc._jvm.sparkudfperformance.UDFs.udfTimes1000()
     return Column(_times1000.apply(_to_seq(sc, [field], _to_java_column)))
-'''
+```
